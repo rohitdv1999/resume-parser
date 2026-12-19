@@ -256,7 +256,7 @@ pytest
 resume-parse eval
 ```
 
-`pytest` runs 120 tests, including property tests (Hypothesis) for date ranges, section order, idempotence, wrapped-line joining and the experience total. `mypy` runs in strict mode over the package and the tests. CI runs the same five commands.
+`pytest` runs 130 tests, including property tests (Hypothesis) for date ranges, section order, idempotence, wrapped-line joining and the experience total. `mypy` runs in strict mode over the package and the tests. CI runs the same five commands.
 
 ## Layout
 

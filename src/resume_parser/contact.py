@@ -26,7 +26,12 @@ _URL = re.compile(
     re.I,
 )
 _PHONE = re.compile(r"(?<![\w@/])\+?\(?\d[\d\s().-]{8,18}\d(?:\s*(?:x|ext\.?)\s*\d{1,5})?(?![\w@])")
-_NAME_TOKEN = re.compile(r"^(?:[A-Z][A-Za-z'’.-]*|[a-z]{1,3}|[A-Z]\.?)$")
+# letters of any alphabet with accents; whether a token is capitalised is checked separately
+_NAME_TOKEN = re.compile(r"^[^\W\d_](?:[^\W\d_]|['’.-])*$")
+# letters after a name ("Maria Garcia, MBA") are not part of it
+_CREDENTIALS = re.compile(
+    r"(?:,\s*(?:MBA|M\.?B\.?A\.?|Ph\.?D\.?|P\.?E\.?|PMP|CPA|CFA|MD|RN|MS|M\.?S\.?|MSc|CISSP))+$"
+)
 _NOT_NAMES = frozenset({"resume", "résumé", "curriculum vitae", "cv", "curriculum vitæ"})
 _TRAILING = ".,;:)]}>"
 
@@ -68,7 +73,7 @@ def _name_candidates(lines: Sequence[Line]) -> list[tuple[float, Line]]:
     biggest = max(sizes) if sizes else None
     scored: list[tuple[float, Line]] = []
     for index, line in enumerate(lines):
-        text = line.text.strip()
+        text = _CREDENTIALS.sub("", line.text.strip())
         tokens = text.split()
         if not 2 <= len(tokens) <= 4 or len(text) > 40 or line.bullet:
             continue
@@ -81,7 +86,11 @@ def _name_candidates(lines: Sequence[Line]) -> list[tuple[float, Line]]:
             continue
         if not (
             text.isupper()
-            or all(t[0].isupper() or t.lower() in {"de", "van", "von", "da", "la"} for t in tokens)
+            or all(
+                t[0].isupper()
+                or t.lower() in {"de", "van", "von", "der", "den", "da", "di", "la", "del", "bin", "al"}
+                for t in tokens
+            )
         ):
             continue
         score = 0.5 + (0.15 if index == 0 else 0.0)
@@ -149,7 +158,8 @@ def parse_contact(
     name: Field[str] | None = None
     if candidates:
         best_score, best = max(candidates, key=lambda c: (c[0], -c[1].number))
-        name = make_field(best.text.strip(), best_score, evidence_of([best]))
+        value = _CREDENTIALS.sub("", best.text.strip())
+        name = make_field(value, best_score, evidence_of([best], value))
 
     return Contact(
         name=policy.admit("contact.name", name),

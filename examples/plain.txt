@@ -1,0 +1,60 @@
+TOBIAS WHITLOCK
+tobias.whitlock@example.com | +1 512 555 0194 | github.com/tobiaswhitlock | Denver, CO | https://www.linkedin.com/in/tobiaswhitlock
+
+SUMMARY
+-------
+Focused on clear interfaces, careful testing and small, reviewable changes.
+Comfortable owning a system from design through on-call.
+
+EXPERIENCE
+----------
+  Data Science Intern, Vantage Point Solutions                       Fall 2012
+  Denver, CO
+- Interviewed over 35 candidates and wrote the rubric the team still uses
+- Designed and shipped the checkout flow using Azure; supported 35 thousand
+  daily users
+  Staff Software Engineer, Tidewater Networks              Nov 2013 – Nov 2016
+  Denver, CO
+- Wrote end-to-end tests and dashboards for a billing pipeline, and raised
+  test coverage from 2 to 20 percent
+- Excel at cross-team communication was called out in three performance
+  reviews
+  QA Engineer, Tidewater Networks                          Dec 2016 – Jan 2018
+  Denver, CO
+- Built a feature store in Java and Jenkins that handled 6 million events a
+  day
+- Mentored 60 junior engineers through their first production releases
+- Owned the on-call rotation for a feature store running on TypeScript and
+  Django
+- Partnered with product and design to turn customer interviews into a
+  roadmap, and supported 30 thousand daily users
+  Data Scientist, Tidewater Networks                       Feb 2018 – Mar 2020
+  Denver, CO
+- Owned the on-call rotation for an ingestion service running on MySQL and
+  Jenkins
+- Documented the release process, which supported 45 thousand daily users
+
+EDUCATION
+---------
+  Master of Science in Statistics, Harlow College                     May 2006
+  Bachelor of Science in Mathematics, Granite Peak University         May 2017
+
+SKILLS
+------
+Jenkins
+Redis
+Trino
+Prefect
+Java
+Azure
+Feast
+Ansible
+Kafka
+MySQL
+Django
+TypeScript
+Kubernetes
+
+CERTIFICATIONS
+--------------
+- Certified Kubernetes Administrator – Linux Foundation (2024)
